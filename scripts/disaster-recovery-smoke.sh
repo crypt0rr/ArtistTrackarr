@@ -6,7 +6,7 @@ umask 077
 # project and volume owned by this process, then invokes the same backup and
 # restore helpers operators use. It never points either helper at a production
 # project or volume.
-HELPER_IMAGE="${DR_HELPER_IMAGE:-alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf}"
+HELPER_IMAGE="${DR_HELPER_IMAGE:-alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e}"
 IMAGE="${ARTIST_TRACKARR_IMAGE:-artist-trackarr:disaster-recovery}"
 suffix="${CI_RUN_ID:-$$}"
 project="${DR_COMPOSE_PROJECT_NAME:-artist-trackarr-dr-${suffix}}"
