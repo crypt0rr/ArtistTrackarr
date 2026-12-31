@@ -9,8 +9,8 @@ import (
 )
 
 func TestCurrentReleaseVersion(t *testing.T) {
-	if Current != "0.64.2" {
-		t.Fatalf("Current=%q, want the source-controlled release version 0.64.2", Current)
+	if Current != "0.64.3" {
+		t.Fatalf("Current=%q, want the source-controlled release version 0.64.3", Current)
 	}
 }
 
