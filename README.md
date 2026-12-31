@@ -53,12 +53,17 @@ releases without creating releases or notifications.
 Use the moon/sun button in the header to switch between light and dark mode;
 your choice is remembered in the browser.
 The running application version and project repository are available in the
-footer. The current release is `v0.64.2`; local and published images use the
+footer. The current release is `v0.64.3`; local and published images use the
 same source-controlled semantic version. Operational timestamps are stored in
 UTC and rendered in the signed-in administrator's configured timezone in the
 web UI and downloaded assurance report; machine-readable JSON and CSV exports
 remain RFC3339 UTC. Existing databases are normalized automatically during the
 v0.20.0 migration.
+
+The v0.64.3 maintenance release updates Go to 1.27.5, the SQLite driver to
+v1.64.0, and golang.org/x/crypto to v0.62.0. The runtime and recovery helper
+images now use Alpine 3.25. Development and CI checks use golangci-lint
+v2.16.0 and govulncheck v1.11.0.
 
 The v0.64.2 maintenance release updates the build toolchain to Go 1.27.4,
 which includes standard-library security fixes, and updates the SQLite driver
@@ -865,7 +870,7 @@ GitHub Actions builds and publishes the Docker image to
 
 - `latest` and `main` follow the current `main` branch.
 - `sha-<commit>` identifies an exact source revision.
-- Pushing a tag such as `v0.64.2` publishes `0.64.2`, `0.64`, and `latest`.
+- Pushing a tag such as `v0.64.3` publishes `0.64.3`, `0.64`, and `latest`.
 
 Before those tags move, CI pushes the multi-architecture image by immutable
 digest, smoke-tests the exact amd64 and arm64 manifests with the expected
@@ -878,15 +883,15 @@ with each release. Local, branch, and release images show that same semantic
 version in the interface and User-Agent. Build provenance remains available
 through image labels and immutable SHA tags.
 
-Compose defaults to the current release image tag (`0.64.2` in this checkout).
+Compose defaults to the current release image tag (`0.64.3` in this checkout).
 Set `ARTIST_TRACKARR_IMAGE` to select another release, the moving `latest` tag,
 or a locally built image.
 
-The module targets Go 1.27; CI and the Docker build use the pinned Go 1.27.4
+The module targets Go 1.27; CI and the Docker build use the pinned Go 1.27.5
 toolchain so local builds and release images share the same supported
 language/runtime line.
 
-`make lint` runs the pinned `golangci-lint` v2.15.0 configuration. The focused
+`make lint` runs the pinned `golangci-lint` v2.16.0 configuration. The focused
 quality gate covers unchecked errors, Go vet, static analysis, ineffective
 assignments, unused code, row and SQL resource handling, HTTP body closure,
 wrapped errors, nil-error paths, and duplicate code fragments. `make test` builds the fast Docker test
@@ -932,7 +937,7 @@ its project, volume, containers, and temporary archives on success or signal.
 Pin a deployment to a release by setting the Compose image before starting:
 
 ```console
-ARTIST_TRACKARR_IMAGE=ghcr.io/crypt0rr/artist-trackarr:0.64.2 docker compose up -d
+ARTIST_TRACKARR_IMAGE=ghcr.io/crypt0rr/artist-trackarr:0.64.3 docker compose up -d
 ```
 
 ## Configuration
